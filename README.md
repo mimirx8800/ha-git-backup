@@ -1,5 +1,7 @@
 # Git Config Backup Fixed pour Home Assistant
 
+> **Vous commencez aujourd’hui ?** [Suivez le tutoriel pas à pas](DEBUTER.md) pour créer une première automatisation sans matériel, la retrouver sur GitHub puis la faire expliquer par ChatGPT. Le guide inclut un exercice facultatif avec Codex et une procédure de retour en arrière.
+
 Cette application sauvegarde une sélection de fichiers de Home Assistant dans **votre dépôt GitHub privé**. Vous pouvez ensuite demander à ChatGPT de les analyser. Avec Codex, vous pouvez aussi préparer une modification et choisir quand l’appliquer depuis Home Assistant.
 
 **Vous voulez simplement des sauvegardes ?** Arrêtez-vous à l’étape 3. ChatGPT et Codex sont facultatifs.
@@ -28,7 +30,7 @@ Chaque foyer utilise son propre dépôt privé et sa propre clé. Vous n’avez 
 
 ## 2. Relier Home Assistant à votre dépôt privé
 
-1. Sur [GitHub](https://github.com/new), créez un dépôt nommé `home-assistant-chatgpt`. Sélectionnez **Private**. Laissez le dépôt vide, sans README, licence ni fichier `.gitignore`.
+1. Sur [GitHub](https://github.com/new), créez un dépôt nommé `home-assistant-chatgpt`. Sélectionnez **Private**. Activez **Add README** pour initialiser la branche `main` avant le premier envoi. Vérifiez son nom dans **Code**. Si la branche porte un autre nom, utilisez-le à la place de `main` dans ce guide. [Déjà tenté un envoi sur un dépôt vide ?](DEBUTER.md#10-depannage)
 2. Dans l’onglet **Configuration** de l’application, activez `auto_generate_ssh_key`. Laissez `repository_url`, `ssh_key`, `username` et `password` vides. Enregistrez, puis démarrez l’application.
 3. Cliquez sur **Ouvrir l’interface Web**. Le message d’attente d’une adresse de dépôt est normal. Copiez toute la ligne **SSH Public Key**, qui commence par `ssh-ed25519`.
 4. Dans **votre dépôt privé** sur GitHub, ouvrez **Settings → Deploy keys → Add deploy key**. Donnez-lui le nom `Home Assistant`, collez la clé publique, cochez **Allow write access**, puis validez. Cette clé permet à Home Assistant d’écrire dans ce seul dépôt.
@@ -112,6 +114,7 @@ Un contrôle YAML réussi ne garantit pas le comportement d’une automatisation
 
 | Symptôme | Vérification |
 | --- | --- |
+| `Could not fetch the remote backup branch` | Vérifiez que le dépôt est initialisé et que la branche existe. [Voir le dépannage](DEBUTER.md#10-depannage). |
 | Pas de clé publique | Activez `auto_generate_ssh_key`, laissez l’adresse vide au premier démarrage et redémarrez l’application. Une adresse HTTPS désactive la configuration SSH. |
 | `Permission denied (publickey)` ou échec d’envoi | Comparez la clé affichée avec celle du dépôt privé. Vérifiez **Allow write access**, le pseudo et l’adresse SSH. |
 | ChatGPT ne trouve pas les fichiers | Vérifiez que le premier envoi a réussi sur `main` et que le bon compte GitHub a autorisé ce dépôt privé. |
